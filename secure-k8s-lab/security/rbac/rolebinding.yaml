@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: juice-shop-readonly-binding
+  namespace: juice
+subjects:
+  - kind: ServiceAccount
+    name: juice-shop-sa
+    namespace: juice
+roleRef:
+  kind: Role
+  name: juice-shop-readonly
+  apiGroup: rbac.authorization.k8s.io

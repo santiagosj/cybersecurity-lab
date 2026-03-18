@@ -1,0 +1,13 @@
+falco:
+  grpc:
+    enabled: false
+
+driver:
+  kind: modern_ebpf
+
+tty: true
+
+falcosidekick:
+  enabled: true
+  webui:
+    enabled: true
