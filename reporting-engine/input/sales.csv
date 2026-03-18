@@ -1,0 +1,5 @@
+date,amount,customer,segment
+2026-02-01,1200,Cliente A,Online
+2026-02-01,800,Cliente B,Offline
+2026-02-02,500,Cliente A,Online
+2026-02-03,2000,Cliente C,Online

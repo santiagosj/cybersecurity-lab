@@ -1,0 +1,97 @@
+[
+  {
+    "jobFamilyTitle": "Web Developers",
+    "skills": {
+      "basic": [
+        {
+          "id": "B1",
+          "description": "Understand the basics of security requirements and fundamental risk management principles."
+        },
+        {
+          "id": "B2",
+          "description": "Focus on systematic risk identification and mitigation to develop secure software."
+        },
+        {
+          "id": "B3",
+          "description": "Understand the OWASP Top 10 and CWE Top 25, applying basic best practices."
+        },
+        {
+          "id": "B4",
+          "description": "Practice safe use of external software, including regular updates and security checks. Ensure regular updates and security checks for third-party libraries and dependencies."
+        },
+        {
+          "id": "B5",
+          "description": "Implement basic input validation and injection prevention techniques to safeguard against common vulnerabilities such as XSS and SQL Injection."
+        },
+        {
+          "id": "B6",
+          "description": "Understand basic encryption concepts, e.g., the differences between symmetric and asymmetric encryption, and the importance of protecting data in transit and at rest."
+        },
+        {
+          "id": "B7",
+          "description": "Follow organizational security guidelines and policies, incorporating them into the development process."
+        },
+        {
+          "id": "B8",
+          "description": "Awareness of authentication & authorization (SSH, SSL, OpenID/OAuth, SSO) and basic role-based access control (RBAC)."
+        },
+        {
+          "id": "B9",
+          "description": "Learn the fundamentals of verification methods such as static application security testing (SAST), dynamic application security testing (DAST), and using web application scanners."
+        }
+      ],
+      "intermediate": [
+        {
+          "id": "I1",
+          "description": "Understand and apply threat modeling techniques throughout the development lifecycle based on job function.  Monitor and plan for emerging threats."
+        },
+        {
+          "id": "I3",
+          "description": "Understand organization policies and legal/regulatory obligations as regards security and privacy."
+        },
+        {
+          "id": "I4",
+          "description": "Implement Continuous Integration/Continuous Delivery (CI/CD) processes relevant to job function and role."
+        },
+        {
+          "id": "I6",
+          "description": "Implement scanning and testing throughout the development lifecycle."
+        },
+        {
+          "id": "I7",
+          "description": "Harden development infrastructure by configuring secure environments, updating tools, and performing regular vulnerability assessments to prevent exploits."
+        },
+        {
+          "id": "I8",
+          "description": "Deepen understanding of implementing strong cryptography measures to protect data integrity and confidentiality, with a focus on practical applications of symmetric and asymmetric encryption, digital signatures, and hashing."
+        },
+        {
+          "id": "I9",
+          "description": "Provide leadership, instruction, and guidance to junior staff."
+        }
+      ],
+      "advanced": [
+        {
+          "id": "A1",
+          "description": "Ongoing investment in advanced understanding and expertise of security practices, tooling, and techniques related to job function or role."
+        },
+        {
+          "id": "A2",
+          "description": "Lead threat modeling efforts throughout the development lifecycle. Apply advanced threat modeling techniques to anticipate and prevent emerging threats."
+        },
+        {
+          "id": "A3",
+          "description": "Automate tasks throughout the development lifecycle to ensure code quality, infrastructure availability, and threat detection."
+        },
+        {
+          "id": "A4",
+          "description": "Provide leadership, instruction, and guidance to junior staff. Act as a senior advisor to leadership and other projects in the area of security related to job function or role."
+        },
+        {
+          "id": "A6",
+          "description": "Deepen knowledge of advanced cryptographic techniques, including symmetric and asymmetric encryption, digital signatures, and hashing algorithms (e.g., RSA, ECC). Ensure compliance with security standards such as ISO 27001 and NIST guidelines."
+        }
+      ]
+    }
+  }
+]

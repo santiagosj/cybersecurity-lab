@@ -1,0 +1,37 @@
+report_id: sales_monthly
+title: "Informe de Ventas"
+brand:
+  company_name: "ACME S.A."
+  primary_color: "#111827"
+  accent_color: "#2563eb"
+  logo_path: "clients/acme/templates/pdf/logo.png"
+
+datasets:
+  sales:
+    type: "csv"          # csv | excel
+    path: "input/sales.csv"
+    mapping:
+      date: ["date", "Fecha", "fecha_venta"]
+      amount: ["amount", "Monto", "importe"]
+      customer: ["customer", "Cliente"]
+      segment: ["segment", "Segmento", "canal"]
+
+kpis:
+  - id: revenue
+    label: "Ingresos"
+  - id: orders
+    label: "Órdenes"
+  - id: aov
+    label: "Ticket Promedio"
+
+outputs:
+  - pdf
+  - xlsx
+  - pptx
+
+charts:
+  - id: revenue_by_day
+    type: line
+    dataset: sales
+    x: date
+    y: amount

@@ -1,0 +1,139 @@
+1. suricata-snort-homelab
+Proyecto: Deteccion de intrusiones con Suricata/Snort en red domestica.
+Objetivo: desplegar un IDS/IPS de laboratorio que inspeccione trafico este-oeste y norte-sur, genere alertas accionables y permita validar reglas propias.
+Stack sugerido: Suricata como motor principal, Snort como comparativa opcional, pfSense/OPNsense o puerto espejo del router, Kali para pruebas, dashboard en EveBox o Kibana.
+Entregables minimos:
+- topologia de red documentada
+- sensor IDS operativo
+- conjunto base de reglas habilitadas y reglas custom
+- capturas o logs de alertas reales y simuladas
+- informe de tuning para reducir falsos positivos
+Instrucciones precisas:
+- crear una VM o contenedor dedicado para el sensor con al menos dos interfaces si vas a inspeccionar trafico en linea
+- definir el segmento a monitorear y documentar origen, destino y protocolos esperados
+- instalar Suricata, actualizar reglas ET Open y dejar Snort solo para benchmark o comparativa
+- configurar `HOME_NET`, `EXTERNAL_NET`, outputs a JSON y rotacion de logs
+- generar trafico de prueba con `nmap`, `curl`, `nikto` o muestras PCAP controladas
+- clasificar alertas por severidad y ajustar reglas ruidosas con `threshold`, `suppress` o exclusiones
+- documentar el flujo de respuesta: deteccion, triage, contencion y cierre
+Carpeta asociada: `suricata-snort-homelab/`
+
+2. wazuh-home-siem
+Proyecto: Home Lab SIEM con Wazuh conectado a dispositivos reales.
+Objetivo: centralizar eventos de endpoints y servidores del laboratorio para deteccion, inventario y respuesta inicial.
+Stack sugerido: Wazuh manager + indexer + dashboard, agentes en Windows/Linux, Sysmon en Windows, Filebeat si hace falta integracion adicional.
+Entregables minimos:
+- servidor Wazuh operativo
+- al menos dos agentes reportando eventos reales
+- casos de uso de deteccion documentados
+- dashboards con metricas de seguridad
+- procedimiento de onboarding de nuevos hosts
+Instrucciones precisas:
+- definir el nodo central del SIEM y dimensionar CPU, RAM y almacenamiento segun retencion
+- desplegar Wazuh all-in-one o distribuido segun la capacidad del lab
+- incorporar un host Linux y un host Windows con telemetria relevante
+- habilitar Sysmon en Windows y reglas de auditoria en Linux para elevar calidad de eventos
+- validar conectividad agente-manager, integridad de indices y reglas activas
+- crear dashboards para autenticacion, cambios de privilegios, malware, FIM y vulnerabilidades
+- documentar un flujo de investigacion: alerta, enriquecimiento, evidencia, decision y cierre
+Carpeta asociada: `wazuh-home-siem/`
+
+3. cis-hardening-homelab
+Proyecto: Hardening y Benchmark CIS de sistemas en casa.
+Objetivo: establecer una linea base segura para estaciones, servidores y VMs del laboratorio mediante controles reproducibles.
+Stack sugerido: CIS Benchmarks, Lynis, OpenSCAP, Ansible, scripts Bash o PowerShell, control de configuracion en Git.
+Entregables minimos:
+- inventario de activos y criticidad
+- baseline por sistema operativo
+- checklist CIS priorizado
+- evidencias antes y despues del hardening
+- plan de excepciones y rollback
+Instrucciones precisas:
+- inventariar cada host con sistema operativo, rol, exposicion y propietario
+- seleccionar benchmark CIS aplicable y separar controles criticos de controles opcionales
+- ejecutar un assessment inicial con Lynis u OpenSCAP y guardar resultados
+- automatizar configuraciones repetibles con Ansible o scripts versionados
+- aplicar hardening por lotes pequenos, validando conectividad, acceso remoto y servicios
+- registrar deshabilitaciones, cambios de permisos, logging, firewall y autenticacion fuerte
+- definir rollback y excepciones justificadas para controles que rompan funcionalidad
+Carpeta asociada: `cis-hardening-homelab/`
+
+4. threat-intel-automation-python
+Proyecto: Script de automatizacion de Threat Intelligence con Python.
+Objetivo: construir un pipeline que consulte multiples fuentes, normalice indicadores y produzca salidas consumibles por SIEM, firewall o procesos de hunting.
+Stack sugerido: Python 3, requests/httpx, pydantic, pandas opcional, STIX/TAXII si aplica, scheduler con cron o systemd timers.
+Entregables minimos:
+- script modular o paquete Python
+- conectores a al menos dos fuentes de IOC
+- normalizacion y deduplicacion de indicadores
+- export a JSON/CSV o integracion con Wazuh/MISP
+- manejo de errores, logs y configuracion externa
+Instrucciones precisas:
+- definir tipos de IOC objetivo: IP, dominio, hash, URL o CVE
+- elegir fuentes confiables con limites de uso claros y documentar autenticacion si existe
+- separar el codigo en capas: clientes, normalizacion, scoring, exportadores
+- validar esquema de datos y fechas de vigencia de cada indicador
+- eliminar duplicados, marcar confianza y registrar fuente original
+- programar ejecucion periodica e incorporar logging estructurado
+- probar con datasets pequenos y medir tasa de errores, latencia y calidad del output
+Carpeta asociada: `threat-intel-automation-python/`
+
+5. incident-response-playbook-siem
+Proyecto: Playbook de Respuesta a Incidentes integrado con SIEM.
+Objetivo: definir procedimientos repetibles para los principales escenarios detectados por el SIEM y reducir tiempo de respuesta.
+Stack sugerido: Wazuh o SIEM equivalente, TheHive/Cortex opcional, Markdown para playbooks, matriz RACI y checklists operativos.
+Entregables minimos:
+- catalogo de incidentes priorizados
+- playbook por caso de uso critico
+- criterios de severidad y escalamiento
+- plantillas de evidencia y comunicacion
+- simulacro o tabletop ejecutado
+Instrucciones precisas:
+- identificar 3 a 5 escenarios iniciales: brute force, malware, phishing, exfiltracion, cambio de privilegios
+- definir disparadores exactos desde el SIEM, incluyendo reglas, campos y umbrales
+- documentar roles: quien detecta, quien analiza, quien contiene y quien aprueba cambios
+- escribir pasos de triage, contencion, erradicacion, recuperacion y post-mortem
+- incluir evidencia obligatoria, tiempos objetivo y criterios de escalamiento
+- vincular cada playbook con consultas, dashboards o alertas existentes
+- ejecutar un tabletop o prueba controlada y ajustar el playbook con los hallazgos
+Carpeta asociada: `incident-response-playbook-siem/`
+
+6. aws-free-tier-hardening
+Proyecto: Hardening de entorno Cloud en AWS Free Tier.
+Objetivo: desplegar una cuenta AWS segura para laboratorio con controles basicos de identidad, logging, red y proteccion de superficie expuesta.
+Stack sugerido: AWS IAM, CloudTrail, Config, GuardDuty si el costo lo permite, Security Hub opcional, Terraform o CloudFormation.
+Entregables minimos:
+- landing zone minima segura
+- cuentas o identidades separadas por uso
+- logging y monitoreo habilitados
+- red segmentada con grupos de seguridad restrictivos
+- reporte de hallazgos y remediaciones
+Instrucciones precisas:
+- activar MFA en root, bloquear uso cotidiano de root y crear usuarios o roles administrativos separados
+- habilitar CloudTrail multi-region y centralizar logs en un bucket protegido
+- crear una VPC simple con subredes diferenciadas y security groups de minimo privilegio
+- revisar puertos expuestos, claves SSH, politicas IAM y cifrado en almacenamiento
+- usar AWS Config o revisiones manuales para detectar recursos no conformes
+- documentar costos esperados y servicios fuera de Free Tier para evitar cargos
+- probar un flujo de remediacion: recurso inseguro detectado, correccion y verificacion
+Carpeta asociada: `aws-free-tier-hardening/`
+
+7. ethical-phishing-awareness
+Proyecto: Campana de Phishing etico y programa de concienciacion.
+Objetivo: medir y mejorar la capacidad de deteccion de phishing mediante simulaciones controladas, metricas y capacitacion.
+Stack sugerido: GoPhish en entorno aislado, landing pages internas, SMTP de laboratorio o simulacion sin envio real, material de awareness en Markdown o slides.
+Entregables minimos:
+- alcance y autorizacion documentados
+- campana simulada con segmentos definidos
+- metricas de apertura, clic y reporte
+- contenido de capacitacion posterior
+- retrospectiva con acciones de mejora
+Instrucciones precisas:
+- definir poblacion objetivo, permisos y limites eticos antes de cualquier simulacion
+- preparar plantillas de correo y landing pages que evaluen conductas reales sin capturar credenciales verdaderas
+- desplegar la plataforma en entorno aislado y validar DNS, SMTP o mecanismo de simulacion elegido
+- segmentar usuarios por perfil para comparar resultados y evitar sesgos
+- medir apertura, clic, reporte y tiempo de respuesta
+- impartir capacitacion posterior basada en hallazgos concretos
+- documentar controles legales, privacidad y manejo de datos de la campana
+Carpeta asociada: `ethical-phishing-awareness/`
